@@ -5,26 +5,24 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.springframework.data.annotation.Id;
+
+import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "products")
+@Table(name = "flights")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class Product {
+public class Flight {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(unique = true)
-    private String sku;
+    private String flightNumber;
 
-    private String name;
+    private LocalDateTime departureTime;
 
-    private Integer quantity;
-
-    private Double price;
+    private Integer availableSeats;
 }

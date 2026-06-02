@@ -5,28 +5,21 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.springframework.data.annotation.Id;
-
-import java.time.LocalDateTime;
-
-
 @Entity
-@Table(name = "inventory_logs")
+@Table(name = "tickets")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class InventoryLog {
+public class Ticket {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private LocalDateTime timestamp;
+    private String passengerName;
 
-    private String username;
+    private Long flightId;
 
-    private String action;
-
-    private String detail;
+    private String status;
 }
